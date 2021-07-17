@@ -1,0 +1,1 @@
+This page of the wiki is designed for developers who want to edit TuneStudio2560 or are interested in the project.
