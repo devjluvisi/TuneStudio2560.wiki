@@ -1,0 +1,2 @@
+Thank you for spending time checking out my projects!  
+I am still a junior programmer and I don't currently have any formal education as a college freshmen but I am trying my best to make cool things!
