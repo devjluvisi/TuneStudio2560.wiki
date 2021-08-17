@@ -44,7 +44,7 @@ A state is then assigned to the ```prgmState``` by dynamic memory allocation ```
 Each state has one ```init()``` method and one ```loop()``` method.  
 The ```init()``` method is run only when the state first loads.  
 The ```loop()``` method is repeated as long as the state is active.  
-When a state is  destroyed via ```delete prgmState``` then all of the variables and data in the state are destroyed and a new state must be assigned.[^1]
+When a state is  destroyed via ```delete prgmState``` then all of the variables and data in the state are destroyed and a new state must be assigned.
 
 #### Custom Methods & Variables
 Every state in TuneStudio can have its own personal methods and private variables.  
@@ -58,7 +58,35 @@ TuneStudio2560 has 5 standard states the program can be in.
 **Listening Mode Menu**: Gives instructions for listening mode. Also allows a user to select a song when the instructions have finished or been skipped.  
 **Listening Mode**: Allows the user to playback their selected song as well as pause, rewind, and go forward.
 ### Buttons, Interrupts & Navigation
+Buttons in TuneStudio2560 use a debounce rate to decide whether or not to register a button press. The debounce rate is about 500ms by default.  
+Some checks for button press in TuneStudio2560 do not use a debounce rate. This is to allow for fast access when a button is pressed.  
+
+The **SELECT** and **CANCEL** buttons are automatically tied to interrupts. The ```select_btn_click()``` and ```cancel_btn_click()``` are tied to both of these buttons.  
+Some states will not do anything with these interrupts but others may use them to exit the menu and load a new one, or skip instructions.  
+
+If a state decides to utilize these interrupts then the ```immediateInterrupt``` global variable will be toggled on.  
+While on, many methods in TuneStudio2560 will skip or ignore there execution to complete as fast as possible as long as the variable is true.  
+This allows the fast skipping of text for example.  
+
+If a state does not use interrupts then it may navigate using the ```void update_state(StateID state)``` which allows the switching of states without using interrupts.
 ### How Songs Work
+#### Definitions
+- **Note Structure:** A C++ struct which contains a ```const char* pitch``` (human readable, ex. GS2) and a corresponding frequency in hertz ```uint16_t frequency```. A note can be represented as a single tone in a song.
+- **Button Frequency Structure:** A C++ struct with a 8 bit integer signifying a button and an array of notes (17 in length) which signifies all possible notes for that tune button.
+- **Tone Frequencies Array:** A PROGMEM array which stores 5 button frequency structures for each tune button. Contains all of the possible pitches and frequencies for each tone button.
+- ```MAX_SONG_LENGTH```: The maximum allowed size of a song (255 default).
+- ```MAX_SONG_AMOUNT```: The maximum allowed number of songs on an SD card.
+- ```EMPTY_NOTE```: A note struct with "0000" as its pitch and 0 as its frequency. Is skipped by songs.
+- ```PAUSE_NOTE```: A note stuct with "PS" as its pitch and 1 as its frequency. Used to signify a pause in the song.
+
+#### Description
+A song is a class in TuneStudio2560 which can symbolize a series of tones that the application should play.  
+Each tone playes for a specified amount of time **TONE_LENGTH**. After the tone has been played then the song waits **TONE_DELAY** milliseconds before playing the next tone.  
+Every song class has an array of 16 bit unsigned integers which signify the frequency (hz) that each note in the song has. (Note that the song class does not store any note structs)
+
+Songs can also be parsed from files via the "sd_" methods in the **main.cpp**.
+#### Adding/Removing Notes
+#### Playing Back
 ### LCD Functions
 ### Seven Segment Display
 ### SD Card
@@ -66,5 +94,3 @@ TuneStudio2560 has 5 standard states the program can be in.
 ### Delays
 ### Debugging & Performance Metrics
 ### Other
-
-[^1]: Hello
