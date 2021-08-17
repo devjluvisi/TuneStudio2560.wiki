@@ -6,7 +6,7 @@ Each song in TuneStudio2560 is stored on a microSD card for fast access.
 Using TuneStudio2560 allows users to add a series of linear pitches to their song in sequence.  
 All pitches which can be added to TuneStudio2560 use the standard chromatic scale.  
 
-*Note that I use pitch, tone, and tune interchangably frequently.*
+*Note that I use pitch, tone, and tune interchangeably frequently.*
 
 **Supported Microcontrollers**
 - Arduino Mega2560 (16MHz, 8KB SRAM, 256KB Storage).
@@ -18,7 +18,7 @@ All pitches which can be added to TuneStudio2560 use the standard chromatic scal
 
 > **Tune Buttons**: *Represent different frequency ranges that users can user when creating songs. Each tune button has a corresponding LED that lights up when the button is pressed. Sometimes, tune buttons may be used for controls.*
 
-> **Control Buttons**: *Three buttons used for navigation throughout TuneStudio2560. The actions which are invoked on button presses may differ depending on the current state of the application.*
+> **Control Buttons**: *Three buttons (Select/Add, Delete/Cancel, Option) used for navigation throughout TuneStudio2560. The actions which are invoked on button presses may differ depending on the current state of the application.*
 
 > **Piezo Active Speaker**: *Provides simple 8-Bit audio to the user. Only one frequency can be played at once. TuneStudio2560 can play frequencies between 31Hz and 3951Hz.*
 
@@ -192,45 +192,31 @@ ENSURE THAT ALL SONG FILE NAMES ARE NO LONGER THEN EIGHT (8) CHARACTERS IN LENGT
 
 ### Extra Information
 #### Supported Pitches
-> 85 total pitches + pause. Each tune button has 17 possible pitches.
+> 85 total pitches + pause. Each tune button has 17 possible pitches.  
+The following table is organized as each of the possible pitches and tunes for each button. Starting from left (Green) to right (White).  
+Each button has a string "pitch" and a frequency in hertz which is related to that pitch.
 
-*# is represented as an "S". F#2 = FS2*
+*# is represented as an "S". F#2 = FS2*  
 
-| Pitch      | Frequency (Hz) |
-| ----------- | ----------- |
-| B0      | 31       |
-| C1   | 33         |
-| CS1   | 35         |
-| D1   | 37         |
-| DS1   | 39         |
-| E1   | 41         |
-| F1   | 44         |
-| FS1   | 46         |
-| G1   | 49         |
-| GS1   | 52         |
-| A1   | 55         |
-| AS1   | 58         |
-| B1   | 62         |
-| C2   | 65         |
-| CS2   | 69         |
-| D2  | 73         |
-| DS2   | 78         |
-| C1   | Text         |
-| C1   | Text         |
-| C1   | Text         |
-| C1   | Text         |
-| C1   | Text         |
-| C1   | Text         |
-| C1   | Text         |
-| C1   | Text         |
-| C1   | Text         |
-| C1   | Text         |
-| C1   | Text         |
-| C1   | Text         |
-| C1   | Text         |
-| C1   | Text         |
-| C1   | Text         |
-| C1   | Text         |
+| Pitch | Frequency (Hz) | Pitch | Frequency (Hz) | Pitch | Frequency (Hz) | Pitch | Frequency (Hz) | Pitch | Frequency (Hz) |
+| ----- | -------------- | ----- | -------------- | ----- | -------------- | ----- | -------------- | ----- | -------------- |
+| B0    | 31             | E2    | 82             | A3    | 220            | D5    | 587	    | G6    | 1568 	     |
+| C1    | 33             | F2    | 87             | AS3   | 223            | DS5   | 622 	    | GS6   | 1661 	     |
+| CS1   | 35             | FS2   | 93             | B3    | 247            | E5    | 659 	    | A6    | 1760 	     |
+| D1    | 37             | G2    | 98             | C4    | 262            | F5    | 698 	    | AS6   | 1865 	     |
+| DS1   | 39             | GS2   | 104            | CS4   | 277            | FS5   | 740 	    | B6    | 1976 	     |
+| E1    | 41             | A2    | 110            | D4    | 294            | G5    | 784 	    | C7    | 2093 	     |
+| F1    | 44             | AS2   | 117            | DS4   | 311            | GS5   | 831 	    | CS7   | 2217 	     |
+| FS1   | 46             | B2    | 123            | E4    | 330            | A5    | 880 	    | D7    | 2349 	     |
+| G1    | 49             | C3    | 131            | F4    | 349            | AS5   | 932 	    | DS7   | 2489 	     |
+| GS1   | 52             | CS3   | 139            | FS4   | 370            | B5    | 988 	    | E7    | 2637 	     |
+| A1    | 55             | D3    | 147            | G4    | 392            | C6    | 1047  	    | F7    | 2794 	     |
+| AS1   | 58             | DS3   | 156            | GS4   | 415            | CS6   | 1109 	    | FS7   | 2960 	     |
+| B1    | 62             | E3    | 165            | A4    | 440            | D6    | 1175 	    | G7    | 3136 	     |
+| C2    | 65             | F3    | 175            | AS4   | 466            | DS6   | 1245 	    | GS7   | 3322 	     |
+| CS2   | 69             | FS3   | 185            | B4    | 494            | E6    | 1319 	    | A7    | 3520 	     |
+| D2    | 73             | G3    | 196            | C5    | 523            | F6    | 1397 	    | AS7   | 3729 	     |
+| DS2   | 78             | GS3   | 208            | CS5   | 554            | FS6   | 1480 	    | B7    | 3951 	     |
 
 ### Troubleshooting
 If you are having problems in TuneStudio2560 here are some suggestions.
@@ -249,9 +235,9 @@ Open the project in PlatformIO and ensure that the #DEBUG and #PERF_METRIC macro
 5. Make sure format is FAT32
 
 #### Crashes When Trying to Play Song
-Open the microSD card on your computer and inspect the song file. The song file should be properly formatted (2 spaces before each "-" a space and then a tone).   
-Ensure that the TONE_DELAY and TONE_LENGTH are proper numbers and there are no spaces between the equal signs and the numbers to the right of the equal signs.  
-Ensure that all pitches in the Data are proper and are supported by TuneStudio2560.
+1. Open the microSD card on your computer and inspect the song file. The song file should be properly formatted (2 spaces before each "-" a space and then a tone).   
+2. Ensure that the TONE_DELAY and TONE_LENGTH are proper numbers and there are no spaces between the equal signs and the numbers to the right of the equal signs.  
+3. Ensure that all pitches in the Data are proper and are supported by TuneStudio2560.
 
 ---
 ## End of User Guide.
