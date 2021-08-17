@@ -19,11 +19,44 @@ There are some quick notes to understand before continuing on how TuneStudio2560
 ## Software Explanation
 ### Initial Setup
 First, the ```setup()``` function begins by initializing all of the hardware on TuneStudio2560.  
-There are two flags in TuneStudio2560: **#DEBUG** and **#PERF_METRICS**. If DEBUG is enabled then the Serial monitor will begin and messages will be printed when flags in the code are crossed. PERF_METRICS displays occasional RAM usage including HEAP fragmentation as well as stack usage. Sometimes PERF_METRICs also might display how long a function takes to execute.  
+There are two flags in TuneStudio2560: ```#DEBUG``` and ```#PERF_METRICS```. If ```#DEBUG``` is enabled then the Serial monitor will begin and messages will be printed when flags in the code are crossed. PERF_METRICS displays occasional RAM usage including HEAP fragmentation as well as stack usage (requires DEBUG to be true). Sometimes PERF_METRICs also might display how long a function takes to execute.  
 The pins are setup, the lcd is started, and the 7 segment display is initialized.  
-When the lcd is being created, special characters are also added to the LCD. These characters, defined in **tune_studio.h** are retrieved from PROGMEM and then copied into memory where they are added.  
+When the lcd is being created, special characters are also added to the LCD. These characters, defined in ```tune_studio.h``` are retrieved from PROGMEM and then copied into memory where they are added.  
 The SD card module is also checked for functionality. If the SD module does not work then the program gives an error message and will not boot.
 ### Program States
+**General Description**: In TuneStudio2560 there are different "states" that the program can be in at any point in time.  
+Different states change how button presses are handled, information that appears on the screen, and general code execution.  
+For example, one state might read a SELECT button press as an indication to add a note to a song while another state might see it as a way of pausing the current song being played.  
+
+Each state inherits from the ```state.h``` class which holds the ```ProgramState``` class.  
+The program state defines the basic methods that every state shares.  
+
+Every state is defined in the ```states.h``` class along with each states own unique global variables.  
+
+Every state also has a ```StateID``` associated with it. This helps the program compare states to each other in a quick way.
+
+#### Lifecycle of a State
+The current state the program is in can be seen from the global ```prgmState``` variable.
+```cpp 
+static ProgramState* prgmState;
+```
+A state is then assigned to the ```prgmState``` by dynamic memory allocation ```new``` .  
+Each state has one ```init()``` method and one ```loop()``` method.  
+The ```init()``` method is run only when the state first loads.  
+The ```loop()``` method is repeated as long as the state is active.  
+When a state is  destroyed via ```delete prgmState``` then all of the variables and data in the state are destroyed and a new state must be assigned.[^1]
+
+#### Custom Methods & Variables
+Every state in TuneStudio can have its own personal methods and private variables.  
+Private variables defined in each state can be thought of as global variables for the ```init()```, ```loop()``` and any other methods that state has.  
+All global variables should be defined private in the header file.
+#### Types of States
+TuneStudio2560 has 5 standard states the program can be in.  
+**Main Menu**: Controls the main menu text and loops through some basic controls.  
+**Creator Mode Menu**: A menu that lists the instructions for creator mode.  
+**Creator Mode**: A state which allows the creation, saving, and simple playback of songs.  
+**Listening Mode Menu**: Gives instructions for listening mode. Also allows a user to select a song when the instructions have finished or been skipped.  
+**Listening Mode**: Allows the user to playback their selected song as well as pause, rewind, and go forward.
 ### Buttons, Interrupts & Navigation
 ### How Songs Work
 ### LCD Functions
@@ -33,3 +66,5 @@ The SD card module is also checked for functionality. If the SD module does not 
 ### Delays
 ### Debugging & Performance Metrics
 ### Other
+
+[^1]: Hello
