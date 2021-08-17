@@ -33,7 +33,7 @@ Want to make TuneStudio2560 for yourself? Here is how!
 8. Connect the Option button to digital pin 4.
 9. Connect the middle pin of the potentiometer to analog pin 7. (A7)
 10. Connect the speaker to digital pin 34.
-11. Conenct the shift register DS pin (left most) to digital pin 5.
+11. Connect the shift register DS pin (left most) to digital pin 5.
 12. Connect the shift register STCP pin (middle) to digital pin 6.
 13. Connect the shift register SHCP pin (right most) to digital pin 7.
 14. Connect the RGB Led red pin to digital PWM pin 9.
