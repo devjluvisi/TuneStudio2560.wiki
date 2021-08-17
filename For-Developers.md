@@ -85,8 +85,13 @@ Each tone playes for a specified amount of time **TONE_LENGTH**. After the tone 
 Every song class has an array of 16 bit unsigned integers which signify the frequency (hz) that each note in the song has. (Note that the song class does not store any note structs)
 
 Songs can also be parsed from files via the "sd_" methods in the **main.cpp**.
+
+The max possible length of each song changes a ```song_size_t``` datatype which modifies its typing depending on the setting of ```PRGM_MODE```. This allows a fast way to change max song size above 255 without having to change every ```uint8_t``` datatype.
 #### Adding/Removing Notes
+Frequencies (16-bit unsigned integers) can be added to the song via the ```add_note(uint16_t note)``` and the ```remove_note()```. Songs cannot go below 0 in size and cannot go above ```MAX_SONG_LENGTH```.
 #### Playing Back
+Songs can be played back using the ```void play_song()```function. However, this method is **BLOCKING** and will stop code execution.  
+As a result, the **Listening Mode** state uses a different non-blocking way to play the song back.
 ### LCD Functions
 ### Seven Segment Display
 ### SD Card
