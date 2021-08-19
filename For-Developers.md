@@ -10,7 +10,7 @@ TuneStudio2560 is already very well documented with comments in the code but thi
 Examples of code blocks will frequently be used to convey examples.  
 Note that in each file in TuneStudio2560 there are comments on what the file is for and how it functions. It is recommended to read those as well.  
 
-It is reccomended to read the [Users Guide](https://github.com/devjluvisi/TuneStudio2560/wiki/For-Users) first before reading this.
+It is recommended to read the [Users Guide](https://github.com/devjluvisi/TuneStudio2560/wiki/For-Users) first before reading this.
 
 ## Important pre-notes
 There are some quick notes to understand before continuing on how TuneStudio2560 software works.
@@ -196,9 +196,9 @@ In order to make dynamic allocation as safe as possible there are some notes and
 *Remember that dynamic allocation can be measured by developers by toggling the PERF_METRICS macro*
 #### Warnings
 Heap fragmentation can cause the program to produce garbage data and override variables.  
-When variables crucial to the program execution are overriden the program crashes.
+When variables crucial to the program execution are overridden the program crashes.
 #### Prevention
-* Make sure to ```delete```dynamic objects (like Songs) when they are no longer needed. If needed, you can also add additional code to the states overriden deconstructor to delete some of these objects.
+* Make sure to ```delete```dynamic objects (like Songs) when they are no longer needed. If needed, you can also add additional code to the states overridden deconstructor to delete some of these objects.
 * Make sure to ```close()``` files when using the SD card.
 * Make sure to ```delete``` new states when transitioning to another state.
 * Debug your code frequently.
@@ -215,7 +215,7 @@ delay(500); // Delay for 500ms (one half a second)
 lcd.clear();
 ```
 
-**Non-Blocking Delays** will not halt the code while waiting for time to pass. This is done using ```millis()``` in tandom with an ```unsigned long``` variable which saves the current time and constantly checks to see if enough time has passed.
+**Non-Blocking Delays** will not halt the code while waiting for time to pass. This is done using ```millis()``` in tandem with an ```unsigned long``` variable which saves the current time and constantly checks to see if enough time has passed.
 *Example*:
 ```cpp
 const unsigned long interval = 5000; // 5 seconds.
