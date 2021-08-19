@@ -248,7 +248,7 @@ Note that any **DEBUG** and **PERF_METRICS** flags should be disabled on GitHub 
 
 #### Serial Monitor
 Enabling the **#DEBUG** flag will tell the program to enable the Serial monitor.  
-There are multiple statements in TuneStudio2560 under ```#ifdef``` conditions to check if **DEBUG** is enabled.  
+There are multiple statements in TuneStudio2560 under ```#if``` conditions to check if **DEBUG** is enabled.  
 When enabled, messages at these points will print information to  the console which can help a developer make note of "checkpoints" in the code that have been passed.
 #### Checking Performance
 Performance monitoring can be enabled via **#PERF_METRICS** flag. This macro requires that debug is enabled.  
@@ -260,7 +260,7 @@ To add your own debug flags you would add something similar to this.
 ```cpp
 void Song::clear() {
 
-#ifdef DEBUG == true
+#if DEBUG == true
 song_size_t size = 0;
 #endif
 
@@ -268,12 +268,12 @@ song_size_t size = 0;
         if (_songData[i] != EMPTY_FREQ) {
             _songData[i] = EMPTY_FREQ;
         }
-        #ifdef DEBUG == true
+        #if DEBUG == true
         size++;
         #endif
     }
     
-#ifdef DEBUG == true
+#if DEBUG == true
     Serial.print(get_active_time());
     Serial.print(F(" Removed a song of size: "));
     Serial.println(size);
