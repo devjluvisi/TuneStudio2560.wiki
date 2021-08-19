@@ -41,7 +41,7 @@ Want to make TuneStudio2560 for yourself? Here is how!
 16. Connect the RGB Led blue pin to digital PWM pin 11.
 17. Connect the LCD "SCL" pin to pin 21 (marked SCL) on the Arduino.
 18. Connect the LCD "SDA" pin to pin 20 (marked SDA) on the Arduino.
-19. Connect the SD card "CS" pin to pin 54 on the Arduino.
+19. Connect the SD card "CS" pin to pin 53 on the Arduino.
 20. Connect the SD card "SCK" pin to pin 52 on the Arduino.
 21. Connect the SD card "MOSI" pin to pin 51 on the Arduino.
 22. Connect the SD card "MISO" pin to pin 50 on the Arduino.
