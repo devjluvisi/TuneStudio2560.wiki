@@ -211,7 +211,7 @@ There are two types of delays used **blocking** delays and **non-blocking** dela
 *Example*:
 ```cpp
 lcd.print(F("Hello World!"));
-delay(500); // Delay for 500ms (one half a second)
+delay_ms(500); // Delay for 500ms (one half a second)
 lcd.clear();
 ```
 
@@ -232,8 +232,7 @@ if(digitalRead(BTN_TONE_1) == LOW && millis() - lastPress > interval) {
 ```
 
 #### Blocking Delays
-Blocking delays are done using the custom ```void delay(const unsigned long milliseconds)```.
-This method is inline and overrides the default Arduino ```delay(ms)``` method.  
+Blocking delays are done using the custom ```void delay_ms(const unsigned long milliseconds)```.
 
 This method runs an infinite while loop until the milliseconds passed are greater then or equal to the milliseconds given in the argument.  
 If needed, the delay method can also be altered to execute special code on every while loop iteration while the program is waiting.
