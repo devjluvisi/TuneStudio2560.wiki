@@ -254,6 +254,15 @@ Performance monitoring can be enabled via **#PERF_METRICS** flag. This macro req
 When enabled, information about RAM usage, heap fragmentation, and stack size will be printed to the serial monitor occasionally.  
 
 Some methods also print the amount of micro/milliseconds a method took to execute.
+##### State Looping Performance
+**As of v1.1.0-R2 there is now support for viewing performance data for ProgramState loop() method execution!**  
+The main loop() class in **main.cpp** now allows additional viewing of performance data when PERF_METRICS macro is enabled:
+- Microseconds for loop completion time.
+- Current program RAM usage.
+- Percent of RAM being utilized.
+- Amount of clock cycles to complete program loop.
+- Amount of iterations per second (IPS) the loop is doing. A higher IPS means the loop is executing more times per second.
+
 #### Example
 To add your own debug flags you would add something similar to this.
 ```cpp
