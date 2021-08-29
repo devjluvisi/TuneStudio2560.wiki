@@ -65,7 +65,7 @@ TuneStudio2560 has 5 standard states the program can be in.
 Buttons in TuneStudio2560 use a debounce rate to decide whether or not to register a button press. The debounce rate is about 500ms by default.  
 Some checks for button press in TuneStudio2560 do not use a debounce rate. This is to allow for fast access when a button is pressed.  
 
-The **SELECT** and **CANCEL** buttons are automatically tied to interrupts. The ```select_btn_click()``` and ```cancel_btn_click()``` are tied to both of these buttons.  
+The **SELECT** and **CANCEL** buttons are automatically tied to interrupts. The ```isr_btn_handle()``` is tied to both of these buttons.  
 Some states will not do anything with these interrupts but others may use them to exit the menu and load a new one, or skip instructions.  
 
 If a state decides to utilize these interrupts then the ```immediateInterrupt``` global variable will be toggled on.  
