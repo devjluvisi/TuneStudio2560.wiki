@@ -90,7 +90,10 @@ Every song class has an array of 16 bit unsigned integers which signify the freq
 
 Songs can also be parsed from files via the "sd_" methods in the **main.cpp**.
 
-The max possible length of each song changes a ```song_size_t``` datatype which modifies its typing depending on the setting of ```PRGM_MODE```. This allows a fast way to change max song size above 255 without having to change every ```uint8_t``` datatype.
+The max possible length of each song changes a ```song_size_t``` datatype which modifies its typing depending on the setting of ```PRGM_MODE```. This allows a fast way to change max song size above 255 without having to change every ```uint8_t``` datatype.  
+
+*As of V1.2.0-R3* The software only utilizes one instance of the ```Song``` object and no longer dynamically allocates them. This object is located in **tune_studio.h** and is used as the primary reference for all songs in TuneStudio2560.  
+When a program state has finished with a song, it should be cleared using ```clear()```.
 #### Adding/Removing Notes
 Frequencies (16-bit unsigned integers) can be added to the song via the ```add_note(uint16_t note)``` and the ```remove_note()```. Songs cannot go below 0 in size and cannot go above ```MAX_SONG_LENGTH```.  
 
