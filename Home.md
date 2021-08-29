@@ -1,6 +1,6 @@
 # Welcome to the TuneStudio2560 wiki!
 **For ATMega2560 microcontroller.**  
-*Last updated for version: 1.0.0-R1*
+*Last updated for version: 1.2.0-R3*
 
 This wiki contains everything you need to know about TuneStudio2560, whether you are a developer or just an interested user every resource that makes TuneStudio2560 work is listed on this wiki.
 
