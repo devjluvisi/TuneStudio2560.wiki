@@ -17,7 +17,7 @@ View a whitepaper PDF document which details the inner workings of TuneStudio256
 [https://devjluvisi.github.io/TuneStudio2560/content/TuneStudio2560%20Product%20Brief.pdf](https://devjluvisi.github.io/TuneStudio2560/content/TuneStudio2560%20Product%20Brief.pdf)
 
 ### **Doxygen**
-View the doxygen-generated website documentation!
+View the doxygen-generated website documentation!  
 [https://github.com/devjluvisi/TuneStudio2560/wiki/For-Users](https://github.com/devjluvisi/TuneStudio2560/wiki/For-Users)
 
 ### **Users Guide**
