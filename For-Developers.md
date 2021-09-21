@@ -6,6 +6,9 @@ By the end of this guide you should have a firm understanding of the code struct
 
 TuneStudio2560 is already very well documented with comments in the code but this wiki page will go in depth on how TuneStudio2560 functions.
 
+**NOTE:** An official [Product Brief](https://devjluvisi.github.io/TuneStudio2560/content/TuneStudio2560%20Product%20Brief.pdf) for TuneStudio2560 has been released. This product brief is a white paper PDF document on TuneStudio2560 which contains important information regarding the project on both a high and low level approach. Although this developers guide is still recomended, reading the Product Brief is highly recomended as it provides additional and direct details on TuneStudio2560's functions.
+
+**Make sure to check out the [Doxygen Documentation](https://devjluvisi.github.io/TuneStudio2560/doxy/html/index.html).**
 
 Examples of code blocks will frequently be used to convey examples.  
 Note that in each file in TuneStudio2560 there are comments on what the file is for and how it functions. It is recommended to read those as well.  
