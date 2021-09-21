@@ -27,7 +27,7 @@ Want to make TuneStudio2560 for yourself? Here is how!
 2. Connect the Tune Button with Blue led to digital pin 25.
 3. Connect the Tune Button with Red led to digital pin 28.
 4. Connect the Tune Button with Yellow led to digital pin 26.
-5. Connect the Tune Button with Red led to digital pin 24.
+5. Connect the Tune Button with White led to digital pin 24.
 6. Connect the Add/Select button to digital pin 2. (Interrupt)
 7. Connect the Delete/Cancel button to digital pin 3. (Interrupt)
 8. Connect the Option button to digital pin 4.
