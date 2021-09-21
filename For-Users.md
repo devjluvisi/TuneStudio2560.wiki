@@ -1,5 +1,9 @@
 # TuneStudio2560 User Guide  
 ###### This guide is meant for users who are looking at how to use TuneStudio2560 and its controls.
+### Prologe
+Thank you for checking out the official user guide.  
+The User Guide will go over the controls and quirks of TuneStudio2560.  
+For a visual explanation please check out the video tutorials of using TuneStudio2560 which are available on the [reference website](https://devjluvisi.github.io/TuneStudio2560/).
 ### What is it?
 TuneStudio2560 is a song creation and playback device which allows users to create, edit, and delete songs.  
 Each song in TuneStudio2560 is stored on a microSD card for fast access.  
