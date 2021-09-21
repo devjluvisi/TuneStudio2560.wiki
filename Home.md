@@ -31,3 +31,21 @@ For information about the low level and inner workings of TuneStudio2560.
 ### **Build Guide**
 How to wire up TuneStudio2560 yourself!  
 [https://github.com/devjluvisi/TuneStudio2560/wiki/Build-It](https://github.com/devjluvisi/TuneStudio2560/wiki/Build-It)
+
+### Other
+#### Build History of SRAM and Program Space usage.
+The following table shows the build history of SRAM and Program Space usage on the Arduino.  
+Percent values are based off of the Arduino Mega 2560 using DEBUG and PERF_METRICS as OFF and PRGM_MODE as 0.  
+
+|      BUILD     |       SRAM          |        FLASH        |
+| -------------- | ------------------- | ------------------- |
+| **V1.0.0-R1**  | 1705 Bytes (20.8%)  | 37436 Bytes (14.7%) |
+|   V1.0.1-R1    | 1705 Bytes (20.8%)  | 37272 Bytes (14.7%) |
+|   V1.0.2-R1    | 1689 Bytes (20.6%)  | 35446 Bytes (14.0%) |
+|   V1.0.3-R1    | 1689 Bytes (20.6%)  | 35046 Bytes (13.8%) |
+|   V1.0.4-R1    | 1689 Bytes (20.6%)  | 34468 Bytes (13.6%) |
+|   V1.0.5-R1    | 1689 Bytes (20.6%)  | 34346 Bytes (13.5%) |
+| **V1.1.0-R2**  | 1664 Bytes (20.3%)  | 32386 Bytes (12.8%) |
+| **V1.2.0-R3**  | 1511 Bytes (18.4%)  | 29906 Bytes (11.8%) |
+|   V1.2.1-R3    | 1300 Bytes (15.9%)  | 29974 Bytes (11.8%) |
+| **V1.2.2-R4**  | 1300 Bytes (15.9%)  | 29990 Bytes (11.8%) |
