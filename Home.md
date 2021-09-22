@@ -1,6 +1,6 @@
 # Welcome to the TuneStudio2560 wiki!
 **For ATMega2560 microcontroller.**  
-*Last updated for version: 1.2.2-R4*
+*Last updated for version: 1.3.0-R5*
 
 This wiki contains everything you need to know about TuneStudio2560, whether you are a developer or just an interested user every resource that makes TuneStudio2560 work is listed on this wiki.
 
@@ -49,3 +49,4 @@ Percent values are based off of the Arduino Mega 2560 using DEBUG and PERF_METRI
 | **V1.2.0-R3**  | 1511 Bytes (18.4%)  | 29906 Bytes (11.8%) |
 |   V1.2.1-R3    | 1300 Bytes (15.9%)  | 29974 Bytes (11.8%) |
 | **V1.2.2-R4**  | 1300 Bytes (15.9%)  | 29990 Bytes (11.8%) |
+| **v1.3.0-R5**  | 1300 Bytes (15.9%)  | 29914 Bytes (11.8%) |
